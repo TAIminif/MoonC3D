@@ -1,10 +1,11 @@
 ///|
+#derive(Debug)
 pub suberror C3dError {
   Invalid(String)
   Truncated(String)
   Unsupported(String)
   ResourceLimit(String)
-} derive(Debug)
+}
 
 ///|
 pub fn C3dError::message(self : C3dError) -> String {
@@ -31,6 +32,7 @@ pub fn C3dError::kind(self : C3dError) -> String {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Limits {
   max_file_bytes : Int32
   max_parameters : Int32
@@ -41,7 +43,7 @@ pub(all) struct Limits {
   max_subsamples : Int32
   max_total_values : Int32
   max_text_bytes : Int32
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Limits::default() -> Limits {
@@ -59,6 +61,7 @@ pub fn Limits::default() -> Limits {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Header {
   processor : Processor
   parameter_block : Int32
@@ -72,17 +75,19 @@ pub(all) struct Header {
   analog_subsamples : Int32
   point_rate : Double
   reserved : Bytes
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Group {
   id : Int32
   name : String
   description : Bytes
   locked : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Parameter {
   processor : Processor
   group_id : Int32
@@ -92,15 +97,17 @@ pub(all) struct Parameter {
   data : Bytes
   description : Bytes
   locked : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Parameters {
   groups : Array[Group]
   values : Array[Parameter]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Marker {
   x : Double
   y : Double
@@ -108,7 +115,7 @@ pub(all) struct Marker {
   residual : Double
   cameras : Int32
   valid : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Marker::new(x : Double, y : Double, z : Double) -> Marker {
@@ -121,13 +128,15 @@ pub fn Marker::missing() -> Marker {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Frame {
   number : Int32
   points : Array[Marker]
   analog : Array[Array[Double]]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Event {
   time : Double
   label : String
@@ -136,7 +145,7 @@ pub(all) struct Event {
   subject : String
   icon_id : Int32
   generic : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Event::new(time : Double, label : String) -> Event {
@@ -152,15 +161,17 @@ pub fn Event::new(time : Double, label : String) -> Event {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Channel {
   label : String
   description : String
   unit : String
   scale : Double
   offset : Double
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Layout {
   processor : Processor
   frame_count : Int32
@@ -179,35 +190,39 @@ pub(all) struct Layout {
   float_storage : Bool
   frame_bytes : Int32
   data_offset : Int32
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Document {
   header : Header
   parameters : Parameters
   layout : Layout
   frames : Array[Frame]
   events : Array[Event]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum Severity {
   Warning
   Error
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Diagnostic {
   severity : Severity
   code : String
   location : String
   message : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Report {
   diagnostics : Array[Diagnostic]
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn Report::has_errors(self : Report) -> Bool {

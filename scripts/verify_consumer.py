@@ -1,7 +1,7 @@
-"""Check MoonC3D's public API from a separate source-dependent MoonBit module.
+"""Check MoonC3D's public API from a separate MoonBit module.
 
 Run: python scripts/verify_consumer.py
-Requires MoonBit; no registry login, publication or Python test dependencies.
+Use --registry to install the released module from Mooncakes.
 The tracked templates are copied into a unique ignored artifacts/ workspace.
 """
 
@@ -24,16 +24,19 @@ FIXTURES = ROOT / "scripts" / "fixtures" / "source-consumer"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", choices=("js", "wasm-gc", "wasm", "native"), default="js")
+    parser.add_argument("--registry", action="store_true", help="fetch the manifest's module and version from Mooncakes")
     args = parser.parse_args()
     artifacts = ROOT / "artifacts"
     artifacts.mkdir(exist_ok=True)
-    folder = Path(tempfile.mkdtemp(prefix="source-consumer-", dir=artifacts))
+    mode = "registry" if args.registry else "source"
+    folder = Path(tempfile.mkdtemp(prefix=f"{mode}-consumer-", dir=artifacts))
     report = {
         "schema": "MoonC3D-source-consumer/1",
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "result": "running",
         "target": args.target,
-        "scope": "separate module importing the public library through moon.work",
+        "scope": "separate module fetching the published library" if args.registry
+                 else "separate module importing the public library through moon.work",
         "processors": ["intel", "dec", "mips"],
         "point_rate_hz": 59.94,
         "analog_subsamples": 3,
@@ -57,15 +60,15 @@ def main():
             (folder / source.name.removesuffix(".template")).write_text(text, encoding="utf-8")
         if not all((folder / name).is_file() for name in ("main.mbt", "moon.mod", "moon.pkg")):
             raise ValueError("Consumer fixture is incomplete")
-        root_member = Path(os.path.relpath(ROOT, folder)).as_posix()
-        (folder / "moon.work").write_text(
-            "members = " + json.dumps([".", root_member]) + "\n", encoding="utf-8",
-        )
+        if not args.registry:
+            root_member = Path(os.path.relpath(ROOT, folder)).as_posix()
+            (folder / "moon.work").write_text(
+                "members = " + json.dumps([".", root_member]) + "\n", encoding="utf-8",
+            )
         env = os.environ.copy()
         executable = "moon.exe" if os.name == "nt" else "moon"
-        configured = env.get("MOONC3D_MOON_HOME")
-        isolated = ROOT / ".tools" / "moon-20261012"
-        home = Path(configured) if configured else isolated if (isolated / "bin" / executable).is_file() else None
+        configured = env.get("MOONC3D_MOON_HOME") or env.get("MOON_HOME")
+        home = Path(configured) if configured else None
         if home is not None:
             home = home.resolve()
             moon = str(home / "bin" / executable)
@@ -75,7 +78,7 @@ def main():
             moon = shutil.which(executable)
             if not moon:
                 raise ValueError("MoonBit is required; install it or set MOONC3D_MOON_HOME")
-        commands = [
+        commands = ([[moon, "update"]] if args.registry else []) + [
             [moon, "check", "--target", args.target, "--deny-warn"],
             [moon, "run", "--target", args.target, "."],
         ]

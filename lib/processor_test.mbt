@@ -26,7 +26,7 @@ test "C3D processor identifiers and signed endian golden values" {
   for _ in 0..<512 {
     section.write_byte(0)
   }
-  section.write_bytes(b"\x00\x50\x01\x55"[:])
+  section.write_bytesview(b"\x00\x50\x01\x55"[:])
   assert_eq(@lib.read_processor(section.to_bytes(), 2), Dec)
   expect_error(() => @lib.read_processor(section.to_bytes(), 3))
   expect_error(() => @lib.read_processor(section.to_bytes(), 0))

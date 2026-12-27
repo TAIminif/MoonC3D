@@ -287,9 +287,9 @@ fn encode_record(
   out.write_byte(
     (if group_id < 0 { 256 + group_id } else { group_id }).to_byte(),
   )
-  out.write_bytes(name_bytes[:])
+  out.write_bytesview(name_bytes[:])
   put_encoded_u16(out, payload.length() + 2, processor)
-  out.write_bytes(payload[:])
+  out.write_bytesview(payload[:])
   out.to_bytes()
 }
 
@@ -304,8 +304,8 @@ pub fn write_parameters(
   for group in parameters.groups {
     let payload = @buffer.Buffer::Buffer()
     payload.write_byte(group.description.length().to_byte())
-    payload.write_bytes(group.description[:])
-    records.write_bytes(
+    payload.write_bytesview(group.description[:])
+    records.write_bytesview(
       encode_record(
         group.name,
         -group.id,
@@ -324,7 +324,7 @@ pub fn write_parameters(
     for dimension in value.dimensions {
       payload.write_byte(dimension.to_byte())
     }
-    payload.write_bytes(
+    payload.write_bytesview(
       transcode_parameter_data(
         value.data_type,
         value.data,
@@ -333,8 +333,8 @@ pub fn write_parameters(
       )[:],
     )
     payload.write_byte(value.description.length().to_byte())
-    payload.write_bytes(value.description[:])
-    records.write_bytes(
+    payload.write_bytesview(value.description[:])
+    records.write_bytesview(
       encode_record(
         value.name,
         value.group_id,
@@ -354,7 +354,7 @@ pub fn write_parameters(
   out.write_byte(80)
   out.write_byte(blocks.to_byte())
   out.write_byte(processor.processor_id().to_byte())
-  out.write_bytes(records.to_bytes()[:])
+  out.write_bytesview(records.to_bytes()[:])
   out.write_byte(0)
   out.write_byte(0)
   pad_to(out, 512)

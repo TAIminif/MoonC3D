@@ -119,7 +119,7 @@ pub fn write_header(
   put_encoded_u16(out, header.data_block, header.processor)
   put_encoded_u16(out, header.analog_subsamples, header.processor)
   put_encoded_f32(out, header.point_rate, header.processor)
-  out.write_bytes(header.reserved[:])
+  out.write_bytesview(header.reserved[:])
   out.to_bytes()
 }
 

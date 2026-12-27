@@ -285,7 +285,7 @@ pub fn Parameters::put_text_series(
     let payload = @buffer.Buffer::Buffer()
     for value in values[start:end] {
       let raw = utf8_bytes(value)
-      payload.write_bytes(raw[:])
+      payload.write_bytesview(raw[:])
       for _ in raw.length()..<width {
         payload.write_byte(32)
       }

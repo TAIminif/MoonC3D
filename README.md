@@ -8,11 +8,11 @@ MoonC3D 是用 MoonBit 编写的 C3D 动作捕捉文件工具库。它将三维�
 
 作者：郭康泰；GitHub：[TAIminif](https://github.com/TAIminif)。
 
-终审复现入口：[要求、功能与证据对照](docs/FINAL_REVIEW.md)和[最新工程验证摘要](docs/VERIFICATION-0.2.2.json)。其中分别列出已验证的工程交付、仍待完成的注册表发布要求，以及由参赛者自行处理的终验提交。
+十二月验收的九项要求、示例预期结果和完整复现命令见[验收指南](docs/FINAL_REVIEW.md)。
 
 ## 支持范围
 
-| 功能 | 0.2.2 范围 |
+| 功能 | 0.2.3 范围 |
 | --- | --- |
 | 二进制文件 | Intel/IEEE、DEC/VAX、SGI/MIPS 三种编码，512 字节块，int16 或 float32 点存储 |
 | 标记点 | XYZ、残差、7 位相机掩码、缺失点；支持 LABELS/LABELS2/LABELS3 等连续分段 |
@@ -30,7 +30,7 @@ MoonC3D 是用 MoonBit 编写的 C3D 动作捕捉文件工具库。它将三维�
 
 ## 安装与运行
 
-安装 [MoonBit 工具链](https://www.moonbitlang.cn/download/)。文件 CLI 需要 Node.js 22 或更新版本，独立对照脚本使用 Python 3.11，核心库无需 Node、Python 或外部 C3D 库。使用 `moon 0.1.20261012` / `moonc v0.10.15+943464bfa` 或兼容更新版本；CI 安装官方当前稳定工具链并记录实际版本。
+安装 [MoonBit 工具链](https://www.moonbitlang.cn/download/)。文件 CLI 需要 Node.js 22 或更新版本，独立对照脚本使用 Python 3.11，核心库无需 Node、Python 或外部 C3D 库。要求 `moonc 1.0.0-rc3` 或更新版本。CI 验证并记录实际编译器版本。
 
 ```sh
 git clone https://github.com/TAIminif/TAlminif.git
@@ -45,7 +45,7 @@ moon run examples/memory
 
 ```text
 import {
-  "TAIminif/TAlminif@0.2.2",
+  "TAIminif/TAlminif@0.2.3",
 }
 ```
 
@@ -130,7 +130,7 @@ let statistics = @c3d.analyze(reader)
 
 `@c3d.write(document, processor=@c3d.Dec)` 或 `@c3d.Mips` 可指定目标编码；默认保留来源编码。参数独立文件使用 `read_parameter_file` / `write_parameter_file`，不通过三维帧接口读取。
 
-在本工作区，旧的系统工具链保持原样，新版安装在 `.tools/moon-20261012`。CLI 自动使用存在的隔离工具链，也可通过 `MOONC3D_MOON_HOME` 指定其他目录。Windows 运行 `pwsh -File scripts/verify.ps1` 可复现全部本地验证；有多个 Python 时加 `-Python <Python3.11路径>`，已有本机 C 编译器时可加 `-Native`。隔离工具链和依赖不会发布到仓库或库包。
+使用终端里的 MoonBit 工具链，或通过 `MOONC3D_MOON_HOME` 指定单独安装的目录。Windows 运行 `pwsh -File scripts/verify.ps1` 可复现全部本地验证；有多个 Python 时加 `-Python <Python3.11路径>`，已有本机 C 编译器时可加 `-Native`。隔离工具链和依赖不会发布到仓库或库包。
 
 编码矩阵、案例和兼容终点见 [COMPATIBILITY.md](docs/COMPATIBILITY.md)，语义和上限见 [DESIGN.md](docs/DESIGN.md)。公共 API 可运行 `moon info` 查看 [lib/pkg.generated.mbti](lib/pkg.generated.mbti)。
 

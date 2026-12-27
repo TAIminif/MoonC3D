@@ -1,10 +1,11 @@
 ///|
 /// C3D's processor byte controls integers and REAL*4 values throughout a file.
+#derive(Debug, Eq)
 pub(all) enum Processor {
   Intel
   Dec
   Mips
-} derive(Debug, Eq)
+}
 
 ///|
 pub extend Processor with @debug.Debug::{to_repr}

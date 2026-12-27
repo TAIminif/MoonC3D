@@ -1,28 +1,22 @@
-# MoonC3D 最终验收复现指南
+# MoonC3D 十二月验收复现指南
 
-MoonC3D 已通过十月黑客松报名初审。本页对应 `0.2.2` 的代码、证据和复现方法，供审核者检查工程完成情况；最终验收结果由组委会认定。
+本页对应 0.2.3。根据十二月验收通知，已通过本期报名审核的选手维护公开仓库即可。验收依据为 12 月 31 日 23:59 的 GitHub 仓库快照。
 
-## 官方要求与当前交付
-
-本届来源为[十月黑客松官网](https://moonbitlang.github.io/Hackathon2026/)、[官方 GitHub 网站源码](https://github.com/moonbitlang/Hackathon2026/blob/main/src/App.tsx)及其所链[正式章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd)。官网明确本期报名与验收截止为 **2026 年 10 月 31 日**；章程仍有旧月份文字，具体执行及提交通道以组委会本期通知为准。
-
-| 正式验收要求 | 本项目实现或证据 | 状态 |
-| --- | --- | --- |
-| MoonBit 为主要实现语言；完成申报核心功能 | `lib/` 原生编解码、校准、同步编辑；[兼容清单](COMPATIBILITY.md)逐项定义终点 | 已实现；按下方命令复现 |
-| 公开 GitHub 仓库、清晰且真实的开发记录 | [公开仓库](https://github.com/TAIminif/TAlminif)、提交历史、[CHANGELOG](../CHANGELOG.md) | 已具备；保留历史，不制造提交 |
-| 可复现 README、安装及使用说明 | [README](../README.md)、本页、独立源码使用方示例 | 已具备 |
-| 至少一个可运行示例 | `moon run examples/memory`、下方三个文件处理场景 | 已具备 |
-| CI 覆盖检查、构建、测试 | [工作流](../.github/workflows/ci.yml)、[GitHub Actions](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml) | 以所交付提交对应的实际运行结果为准 |
-| 测试覆盖核心功能 | 83 项 MoonBit 核心测试；文件双向对照、跨编码及多通道案例 | 已有通过记录；本次复现生成新报告 |
-| OSI 开源许可、来源及上游合规 | [MIT LICENSE](../LICENSE)、[第三方来源说明](../THIRD_PARTY_NOTICES.md) | 已具备；测试数据不随 MIT 源码再分发 |
-| 发布到 Mooncakes | 当前仅提供 GitHub 源码及 `moon.work` 跨模块使用方式 | **待发布或取得组委会豁免**；尚未执行发布 |
-| 成果由参赛者理解并负责 | [设计与边界](DESIGN.md)、独立验证、可追溯开发记录 | 需参赛者本人解释技术选择及实际贡献 |
-
-初审通过不等于终验通过。参赛者已收到终验通知，将按该通知自行提交；本文不代交材料，也不将公开网页未列出的专用入口、视频或 PPT 要求推断为新增统一门槛。
+| 要求 | MoonC3D 的证据与复现方式 |
+| --- | --- |
+| 1. 主要使用 MoonBit，编译器至少为 1.0.0-rc3 | 核心编解码、校准、编辑和诊断在 `lib/`，CI 使用 `scripts/check_moonc.py` 验证并记录版本。 |
+| 2. 公开仓库和清晰提交历史 | [GitHub](https://github.com/TAIminif/TAlminif) 与 [CHANGELOG](../CHANGELOG.md)。 |
+| 3. 源码结构和核心功能 | [设计说明](DESIGN.md)与[兼容清单](COMPATIBILITY.md)。 |
+| 4. 可复现 README | [README](../README.md)涵盖用途、安装、使用命令及其预期结果。 |
+| 5. CI 覆盖检查、构建和测试 | [工作流](../.github/workflows/ci.yml)及[运行记录](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml)。 |
+| 6. 至少一个可运行示例 | `moon run examples/memory`，以及本页的文件处理流程。 |
+| 7. 核心路径测试 | 每个后端 83 项核心测试，另有 py-c3d 双向对照、官方样本及精度回归。 |
+| 8. Mooncakes 发布 | 源码包可通过 `moon package` 检查，发布状态以注册表记录为准。 |
+| 9. OSI 认可的开源许可证及来源说明 | [MIT LICENSE](../LICENSE)及[第三方声明](../THIRD_PARTY_NOTICES.md)。 |
 
 ## 验证范围与计数
 
-[最新工程验证摘要](VERIFICATION-0.2.2.json)记录本轮元数据修复的回归与完整验证；[VERIFICATION-20261020.json](VERIFICATION-20261020.json)保留0.2.1干净源码副本的验证，[VERIFICATION-20261016.json](VERIFICATION-20261016.json)保留更早快照。重新运行生成新报告，不覆盖历史记录，不将不同类型计数相加充当测试总数。
+[0.2.2 工程验证摘要](VERIFICATION-0.2.2.json)记录历史元数据修复的回归与完整验证；[VERIFICATION-20261020.json](VERIFICATION-20261020.json)保留0.2.1干净源码副本的验证，[VERIFICATION-20261016.json](VERIFICATION-20261016.json)保留更早快照。重新运行生成新报告，不覆盖历史记录，不将不同类型计数相加充当测试总数。
 
 | 独立计数 | 范围及判据 |
 | --- | --- |
@@ -39,7 +33,7 @@ MoonC3D 已通过十月黑客松报名初审。本页对应 `0.2.2` 的代码、
 
 ## 从干净克隆复现
 
-需要 MoonBit 工具链、Node.js 22+、Python 3.11+；native 测试另外需要本机 C 编译器。历史基线为 `moon 0.1.20261012` / `moonc v0.10.15+943464bfa`，CI 会记录实际安装的官方稳定版。Python 对照依赖固定在 [requirements-test.txt](../requirements-test.txt)，核心库自身不依赖 Python 或外部 C3D 实现。完整官方样本验证需要网络下载；已缓存且哈希匹配时复用缓存。
+需要 MoonBit 工具链、Node.js 22+、Python 3.11+；native 测试另外需要本机 C 编译器。需要 `moonc 1.0.0-rc3` 或更新版本，CI 会记录实际安装的官方工具链版本。Python 对照依赖固定在 [requirements-test.txt](../requirements-test.txt)，核心库自身不依赖 Python 或外部 C3D 实现。完整官方样本验证需要网络下载；已缓存且哈希匹配时复用缓存。
 
 ### Windows PowerShell
 
@@ -52,7 +46,7 @@ $reviewPython = (Resolve-Path .tools/review-venv/Scripts/python.exe).Path
 pwsh -File scripts/verify.ps1 -Python $reviewPython
 ```
 
-`verify.ps1` 运行格式检查、检查/构建、wasm-gc/wasm/js 核心测试、内存示例、独立对照、官方样本兼容、新增48配置回归、独立模块消费和代码统计；存在仓库本地隔离工具链时自动使用。已配置 C 编译器时增加 `-Native` 运行 native 测试，CI 同样覆盖 native。
+`verify.ps1` 运行格式检查、检查/构建、wasm-gc/wasm/js 核心测试、内存示例、独立对照、官方样本兼容、新增48配置回归、独立模块消费和代码统计；可通过 `MOONC3D_MOON_HOME` 选择本地隔离工具链。已配置 C 编译器时增加 `-Native` 运行 native 测试，CI 同样覆盖 native。
 
 ### Linux / macOS
 
@@ -63,7 +57,7 @@ python3.11 -m venv .tools/review-venv
 . .tools/review-venv/bin/activate
 python -m pip install -r requirements-test.txt
 moon version
-moonc -v
+python scripts/check_moonc.py
 moon fmt --check
 moon check --deny-warn
 moon check --target js --deny-warn
@@ -79,7 +73,7 @@ python scripts/compatibility_cases.py --download-official
 python scripts/review_regressions.py
 python scripts/verify_consumer.py --target js
 python scripts/count_code.py > artifacts/code-count.json
-moon package --list > artifacts/package-manifest.txt
+moon package --list > artifacts/package-manifest.txt 2>&1
 moon package
 python scripts/check_package.py
 ```
@@ -141,7 +135,3 @@ node bin/moonc3d.mjs check artifacts/final-demo/mips.c3d
 - 官方 Sample01 的六种表示直接对照。Sample02 的两个 SGI/MIPS 原件在偏移5429处包含错误的末尾记录跳转，应得到结构化 `invalid`；仅名含 `-repaired` 的本地副本将 `3f01` 修正为 `013f` 后继续验证，报告保留原件缺陷及前后哈希。**这两份不能描述为未经修改原件通过。**
 - 511通道、分段校准和部分小数率配置使用独立字节解码器；py-c3d 0.6.0 的分段数组与精确比率限制使它不能独自担任这些配置的数值依据。其适用的官方样本和双向对照继续保留。
 - 兼容终点为标准点、同步模拟信号、参数与事件交换；范围及限额见 [COMPATIBILITY](COMPATIBILITY.md) 和 [DESIGN](DESIGN.md)。不实现力平台动力学求解或厂商私有语义推断；有有效力平台引用时拒绝模拟通道选择，避免误改引用。未知厂商通道引用不自动重映射，规范化写出不保证逐字节一致。
-
-## 最终提交前
-
-核对最终公开提交的 Actions、报告与上述功能范围一致，并完成 Mooncakes 发布或取得组委会明确豁免。参赛者按已收到的终验通知自行提交，保留报名初审通过通知与提交成功凭证；本文不代交。不要将工程准备完成写成已通过组委会最终验收。

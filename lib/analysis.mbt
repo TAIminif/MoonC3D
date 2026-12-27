@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub(all) struct Distribution {
   count : Int32
   minimum : Double
@@ -6,7 +7,7 @@ pub(all) struct Distribution {
   mean : Double
   variance : Double
   rms : Double
-} derive(Debug, Eq)
+}
 
 ///|
 pub struct Moments {
@@ -80,6 +81,7 @@ pub fn Moments::finish(self : Moments) -> Distribution {
 }
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct MarkerSummary {
   label : String
   valid_samples : Int32
@@ -89,16 +91,18 @@ pub(all) struct MarkerSummary {
   y : Distribution
   z : Distribution
   residual : Distribution
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct AnalogSummary {
   label : String
   unit : String
   samples : Distribution
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct TrialSummary {
   frames : Int32
   point_rate : Double
@@ -107,7 +111,7 @@ pub(all) struct TrialSummary {
   duration : Double
   markers : Array[MarkerSummary]
   analog : Array[AnalogSummary]
-} derive(Debug, Eq)
+}
 
 ///|
 struct MarkerMoments {

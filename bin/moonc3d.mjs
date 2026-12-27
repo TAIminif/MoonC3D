@@ -7,8 +7,7 @@ import { spawnSync } from 'node:child_process';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const compiled = resolve(root, '_build/js/release/build/cmd/main/main.js');
 const executable = process.platform === 'win32' ? 'moon.exe' : 'moon';
-const isolated = resolve(root, '.tools/moon-20261012');
-const toolchainHome = process.env.MOONC3D_MOON_HOME || (existsSync(resolve(isolated, 'bin', executable)) ? isolated : undefined);
+const toolchainHome = process.env.MOONC3D_MOON_HOME || process.env.MOON_HOME;
 if (process.env.MOONC3D_NO_BUILD !== '1') {
   const moon = toolchainHome ? resolve(toolchainHome, 'bin', executable) : 'moon';
   const env = toolchainHome ? { ...process.env, MOON_HOME: toolchainHome } : process.env;

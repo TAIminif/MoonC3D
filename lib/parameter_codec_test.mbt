@@ -4,7 +4,7 @@ test "independent parameter record golden bytes" {
   for _ in 0..<512 {
     prefix.write_byte(0)
   }
-  prefix.write_bytes(
+  prefix.write_bytesview(
     b"\x00\x50\x01\x54\x05\xffPOINT\x03\x00\x00\x04\x01USED\x07\x00\x02\x00\x02\x00\x00\x00\x00"[:],
   )
   @lib.pad_to(prefix, 512)

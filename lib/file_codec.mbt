@@ -461,11 +461,11 @@ pub fn write(
   if padded > limits.max_file_bytes {
     raise C3dError::ResourceLimit("encoded file size")
   }
-  let output = @buffer.Buffer::Buffer(size_hint=padded)
-  output.write_bytes(header_bytes[:])
-  output.write_bytes(section[:])
+  let output = @buffer.Buffer::Buffer(capacity=padded)
+  output.write_bytesview(header_bytes[:])
+  output.write_bytesview(section[:])
   for frame in document.frames {
-    output.write_bytes(encode_frame(frame, layout)[:])
+    output.write_bytesview(encode_frame(frame, layout)[:])
   }
   pad_to(output, 512)
   output.to_bytes()

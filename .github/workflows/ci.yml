@@ -25,18 +25,16 @@ jobs:
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - name: Record versions and check formatting
         run: |
-          moon version
-          moonc -v
+          moon version --all
+          python scripts/check_moonc.py
           moon fmt --check
       - name: Check build and test all core backends
         run: |
-          moon check --deny-warn
-          moon check --target js --deny-warn
+          for backend in wasm-gc wasm js native; do
+            moon check --target "$backend" --deny-warn
+            moon test --target "$backend" --deny-warn
+          done
           moon build
-          moon test --target wasm-gc
-          moon test --target wasm
-          moon test --target js
-          moon test --target native
           moon build --target js --release
           moon run examples/memory
       - name: Independent C3D interoperability
@@ -51,7 +49,7 @@ jobs:
           python scripts/verify_consumer.py
       - name: Check distributable source package
         run: |
-          moon package --list > artifacts/package-manifest.txt
+          moon package --list > artifacts/package-manifest.txt 2>&1
           moon package
           python scripts/check_package.py
       - name: Save verification artifacts

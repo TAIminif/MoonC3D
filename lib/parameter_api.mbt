@@ -307,7 +307,7 @@ pub fn Parameter::texts(
   let out = @buffer.Buffer::Buffer()
   for value in values {
     let raw = utf8_bytes(value)
-    out.write_bytes(raw[:])
+    out.write_bytesview(raw[:])
     for _ in raw.length()..<width {
       out.write_byte(32)
     }

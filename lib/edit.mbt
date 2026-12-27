@@ -267,12 +267,12 @@ fn select_analog_auxiliary(
         part.processor,
         template.processor,
       )
-      flattened.write_bytes(data[0:count * size])
+      flattened.write_bytesview(data[0:count * size])
     }
     let source_data = flattened.to_bytes()
     let selected = @buffer.Buffer::Buffer()
     for index in indices {
-      selected.write_bytes(source_data[index * size:(index + 1) * size])
+      selected.write_bytesview(source_data[index * size:(index + 1) * size])
     }
     let selected_data = selected.to_bytes()
     result = result.remove_series("ANALOG", name, override_locked=true)

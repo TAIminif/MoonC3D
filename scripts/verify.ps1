@@ -1,16 +1,19 @@
 param([switch]$Native, [string]$Python = 'python')
 $ErrorActionPreference = 'Stop'
 $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$isolatedRoot = Join-Path $projectRoot '.tools\moon-20261012'
 $savedMoonHome = $env:MOON_HOME
 $savedPath = $env:PATH
 Push-Location -LiteralPath $projectRoot
 try {
-    if (Test-Path -LiteralPath (Join-Path $isolatedRoot 'bin\moon.exe')) {
-        $env:MOON_HOME = $isolatedRoot
-        $env:PATH = (Join-Path $isolatedRoot 'bin') + ';' + $env:PATH
+    if ($env:MOONC3D_MOON_HOME) {
+        $env:MOON_HOME = $env:MOONC3D_MOON_HOME
     }
-    moon version
+    if ($env:MOON_HOME) {
+        $env:PATH = (Join-Path $env:MOON_HOME 'bin') + [IO.Path]::PathSeparator + $env:PATH
+    }
+    moon version --all
+    & $Python -X utf8 scripts/check_moonc.py
+    if ($LASTEXITCODE -ne 0) { throw 'Unsupported MoonBit compiler' }
     moon fmt --check
     if ($LASTEXITCODE -ne 0) { throw 'Formatting check failed' }
     moon check --deny-warn
@@ -20,11 +23,11 @@ try {
     moon build
     if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
     foreach ($backend in @('wasm-gc', 'wasm', 'js')) {
-        moon test --target $backend
+        moon test --target $backend --deny-warn
         if ($LASTEXITCODE -ne 0) { throw "Tests failed: $backend" }
     }
     if ($Native) {
-        moon test --target native
+        moon test --target native --deny-warn
         if ($LASTEXITCODE -ne 0) { throw 'Native tests failed' }
     }
     moon run examples/memory
@@ -43,7 +46,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Code count failed' }
     $codeMetrics | Set-Content -LiteralPath 'artifacts\code-count.json' -Encoding utf8
     ($codeMetrics -join "`n" | ConvertFrom-Json).totals | Format-Table
-    moon package --list | Set-Content -LiteralPath 'artifacts\package-manifest.txt' -Encoding utf8
+    moon package --list 2>&1 | ForEach-Object { "$_" } |
+        Set-Content -LiteralPath 'artifacts\package-manifest.txt' -Encoding utf8
     if ($LASTEXITCODE -ne 0) { throw 'Source package file listing failed' }
     moon package
     if ($LASTEXITCODE -ne 0) { throw 'Source packaging failed' }

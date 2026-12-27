@@ -20,6 +20,7 @@ REQUIRED = {
     "lib/file_codec.mbt", "lib/frame_codec.mbt", "lib/parameter_codec.mbt",
     "docs/FINAL_REVIEW.md", "scripts/review_regressions.py",
     "scripts/verify_consumer.py", "scripts/compatibility_cases.py", "scripts/check_package.py",
+    "scripts/check_moonc.py",
     "scripts/fixtures/source-consumer/main.mbt.template",
     "scripts/fixtures/source-consumer/moon.mod.template", "scripts/fixtures/source-consumer/moon.pkg.template",
 }

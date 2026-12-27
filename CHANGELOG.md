@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- 适配 MoonBit 1.0.0-rc3，在 CI 及本地验收脚本中验证最低编译器版本。
+- 更新十二月验收复现指南，增加独立模块从注册表安装后运行的验证入口。
+
 ## 0.2.2
 
 - Preserve each numbered ANALOG GAIN/RANGE parameter's own description and lock flag after channel selection; retain selected numeric payloads and their processor encoding.
