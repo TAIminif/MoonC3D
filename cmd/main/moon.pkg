@@ -1,7 +1,7 @@
 supported_targets = "js"
 
 import {
-  "guoqi/TAlminif/lib" @c3d,
+  "guoqi/moonbit-c3d/lib" @c3d,
   "moonbitlang/core/string",
 }
 

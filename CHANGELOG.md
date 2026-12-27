@@ -2,7 +2,7 @@
 
 ## 0.2.3
 
-- Mooncakes 安装使用 `guoqi/TAlminif`，库导入路径为 `guoqi/TAlminif/lib`。
+- Mooncakes 安装使用 `guoqi/moonbit-c3d`，库导入路径为 `guoqi/moonbit-c3d/lib`。
 
 - 增加库和命令行的跨编码试验比较，逐帧核对点、模拟信号和事件，并报告首处差异。
 - 适配 MoonBit 1.0.0-rc3，在 CI 及本地验收脚本中验证最低编译器版本。

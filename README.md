@@ -1,10 +1,10 @@
-# TAlminif — MoonC3D
+# MoonBit C3D
 
 [![CI](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml/badge.svg)](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml)
 
-MoonC3D 是用 MoonBit 编写的 C3D 动作捕捉文件工具库。它将三维标记点、不同采样率的模拟信号和事件放在同一时间轴上，支持文件交换、质量检查和同步编辑。
+MoonBit C3D（MoonC3D）是用 MoonBit 编写的 C3D 动作捕捉文件工具库。它将三维标记点、不同采样率的模拟信号和事件放在同一时间轴上，支持文件交换、质量检查和同步编辑。
 
-Mooncakes 模块为 `guoqi/TAlminif`，库的导入路径为 `guoqi/TAlminif/lib`。仓库名和模块名的末段均为 `TAlminif`，第三个字符是小写 `l`。 [Mooncakes 包页面](https://mooncakes.io/docs/guoqi/TAlminif@0.2.3) · [MIT 许可证](LICENSE)
+Mooncakes 模块为 `guoqi/moonbit-c3d`，库的导入路径为 `guoqi/moonbit-c3d/lib`。 [Mooncakes 包页面](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.3) · [MIT 许可证](LICENSE)
 
 作者：郭康泰；GitHub：[TAIminif](https://github.com/TAIminif)。
 
@@ -44,14 +44,14 @@ moon run examples/memory
 在现有 MoonBit 应用目录中，从 Mooncakes 安装指定版本：
 
 ```sh
-moon add guoqi/TAlminif@0.2.3
+moon add guoqi/moonbit-c3d@0.2.3
 ```
 
 也可将本仓库与应用模块加入同一 `moon.work`，在应用的 `moon.mod` 中声明同一依赖：
 
 ```text
 import {
-  "guoqi/TAlminif@0.2.3",
+  "guoqi/moonbit-c3d@0.2.3",
 }
 ```
 
@@ -65,7 +65,7 @@ members = ["TAlminif", "my-app"]
 
 ```text
 import {
-  "guoqi/TAlminif/lib" @c3d,
+  "guoqi/moonbit-c3d/lib" @c3d,
 }
 ```
 

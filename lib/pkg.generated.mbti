@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "guoqi/TAlminif/lib"
+package "guoqi/moonbit-c3d/lib"
 
 import {
   "moonbitlang/core/buffer",

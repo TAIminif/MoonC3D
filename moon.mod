@@ -1,4 +1,4 @@
-name = "guoqi/TAlminif"
+name = "guoqi/moonbit-c3d"
 
 version = "0.2.3"
 
@@ -8,6 +8,6 @@ readme = "README.md"
 
 repository = "https://github.com/TAIminif/TAlminif"
 
-description = "MoonC3D: native C3D motion-capture file codecs, validation and synchronized editing"
+description = "MoonBit C3D: native C3D motion-capture file codecs, validation and synchronized editing"
 
 keywords = [ "c3d", "motion-capture", "binary", "analog", "data-exchange" ]

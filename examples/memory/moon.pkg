@@ -1,5 +1,5 @@
 import {
-  "guoqi/TAlminif/lib" @c3d,
+  "guoqi/moonbit-c3d/lib" @c3d,
 }
 
 pkgtype(kind: "executable")
