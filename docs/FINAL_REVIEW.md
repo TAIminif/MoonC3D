@@ -1,6 +1,6 @@
 # MoonBit C3D 十二月验收复现指南
 
-本页对应 0.2.3。根据十二月验收通知，已通过本期报名审核的选手维护公开仓库即可。验收依据为 12 月 31 日 23:59 的 GitHub 仓库快照。
+本页对应 0.2.4。根据十二月验收通知，已通过本期报名审核的选手维护公开仓库即可。验收依据为 12 月 31 日 23:59 的 GitHub 仓库快照。
 
 | 要求 | MoonC3D 的证据与复现方式 |
 | --- | --- |
@@ -11,7 +11,7 @@
 | 5. CI 覆盖检查、构建和测试 | [工作流](../.github/workflows/ci.yml)及[运行记录](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml)。 |
 | 6. 至少一个可运行示例 | `moon run examples/memory`，以及本页的文件处理流程。 |
 | 7. 核心路径测试 | 每个后端 87 项核心测试，另有 py-c3d 双向对照、官方样本及精度回归。 |
-| 8. Mooncakes 发布 | `moon add guoqi/moonbit-c3d@0.2.3`，并运行 `python scripts/verify_consumer.py --registry` 从注册表安装后复现公开 API。 [Mooncakes 包页面](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.3) |
+| 8. Mooncakes 发布 | `moon add guoqi/moonbit-c3d@0.2.4`，并运行 `python scripts/verify_consumer.py --registry` 从注册表安装后复现公开 API。 [Mooncakes 包页面](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.4) |
 | 9. OSI 认可的开源许可证及来源说明 | [MIT LICENSE](../LICENSE)及[第三方声明](../THIRD_PARTY_NOTICES.md)。 |
 
 ## 验证范围与计数
@@ -22,12 +22,12 @@
 
 | 独立计数 | 范围及判据 |
 | --- | --- |
-| 87 项核心测试 | 每个后端执行同一套测试，不能把四后端结果写成332个不同测试；覆盖编码、校准、事件、编辑、限额和错误路径，覆盖模拟辅助参数分段说明与锁标记保留，以及跨编码试验比较 |
+| 87 项核心测试 | 每个后端执行同一套测试，按测试用例去重后为 87 项；覆盖编码、校准、事件、编辑、限额和错误路径，覆盖模拟辅助参数分段说明与锁标记保留，以及跨编码试验比较 |
 | 生产 MoonBit 代码行数 | `scripts/count_code.py` 的非空、非纯注释物理行；生成接口及依赖排除，测试、示例单列；用于说明规模，不代表赛事认可的有效贡献量 |
 | 21 个兼容案例 | 9 个511点/511模拟通道、每通道每帧3子采样的合成案例，10个未经修改的有效官方原件，2个明确修正的副本 |
 | 54 个转码输出 | 21案例套件中另外独立解码的目标编码文件：18个合成输出、36个官方样本输出 |
 | 48 个新增回归配置 | `scripts/review_regressions.py`：36个小数率配置及12个半开时间裁剪配置；与21案例、54输出分别统计，实际通过数见本次 `report.json` |
-| 独立模块消费验证 | `scripts/verify_consumer.py` 在新模块中仅导入公开库 API，三编码验证59.94 Hz、3子采样、时间与索引往返及裁剪；不需要注册表登录 |
+| 独立模块消费验证 | `scripts/verify_consumer.py` 在新模块中交叉使用根包与 `/lib` API，三编码验证59.94 Hz、3子采样、时间与索引往返及裁剪；不需要注册表登录 |
 
 四后端、小数率物理值回归和独立模块消费验证是本项目提供的额外工程保障，未将其描述为本届统一的数量门槛。新增脚本随工作流运行；新提交是否通过应检查其对应 Actions 结果，不能用旧提交的成功记录代替。
 
@@ -69,6 +69,7 @@ moon test --target wasm
 moon test --target js
 moon test --target native
 moon run examples/memory
+moon run examples/compare
 moon build --target js --release
 python scripts/interop.py
 python scripts/compatibility_cases.py --download-official

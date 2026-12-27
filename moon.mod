@@ -1,6 +1,6 @@
 name = "guoqi/moonbit-c3d"
 
-version = "0.2.3"
+version = "0.2.4"
 
 license = "MIT"
 
@@ -8,6 +8,6 @@ readme = "README.md"
 
 repository = "https://github.com/TAIminif/TAlminif"
 
-description = "MoonBit C3D: native C3D motion-capture file codecs, validation and synchronized editing"
+description = "C3D motion capture file reading, writing, validation, comparison and synchronized editing"
 
-keywords = [ "c3d", "motion-capture", "binary", "analog", "data-exchange" ]
+keywords = [ "c3d", "motion-capture", "biomechanics", "binary", "cli" ]

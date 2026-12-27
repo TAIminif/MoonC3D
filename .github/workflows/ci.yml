@@ -37,6 +37,7 @@ jobs:
           moon build
           moon build --target js --release
           moon run examples/memory
+          moon run examples/compare
       - name: Independent C3D interoperability
         run: |
           python -m pip install -r requirements-test.txt

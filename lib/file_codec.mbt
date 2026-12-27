@@ -1,4 +1,6 @@
 ///|
+/// A byte-backed C3D trial. Sequential reads share a cursor, while indexed
+/// reads and whole-trial operations leave that cursor unchanged.
 pub struct Reader {
   data : Bytes
   header : Header
@@ -9,6 +11,8 @@ pub struct Reader {
 }
 
 ///|
+/// Decode the header, parameters, layout and events and check that all frame
+/// bytes are present. Sample values are decoded only when a frame is read.
 pub fn Reader::new(
   data : Bytes,
   limits~ : Limits = Limits::default(),
@@ -58,6 +62,8 @@ pub fn Reader::remaining(self : Reader) -> Int32 {
 }
 
 ///|
+/// Read a zero-based frame index without changing the sequential cursor.
+/// The returned frame number includes the trial's first-frame offset.
 pub fn Reader::frame(self : Reader, index : Int32) -> Frame raise C3dError {
   if index < 0 || index >= self.layout.frame_count {
     raise C3dError::Invalid("frame index outside file")
@@ -71,6 +77,7 @@ pub fn Reader::frame(self : Reader, index : Int32) -> Frame raise C3dError {
 }
 
 ///|
+/// Move the cursor to a zero-based index. The frame count denotes end of input.
 pub fn Reader::seek(self : Reader, index : Int32) -> Unit raise C3dError {
   if index < 0 || index > self.layout.frame_count {
     raise C3dError::Invalid("seek index outside file")
@@ -79,6 +86,7 @@ pub fn Reader::seek(self : Reader, index : Int32) -> Unit raise C3dError {
 }
 
 ///|
+/// Decode and advance one frame, returning None at end of input.
 pub fn Reader::next(self : Reader) -> Frame? raise C3dError {
   if self.position == self.layout.frame_count {
     return None
@@ -89,6 +97,7 @@ pub fn Reader::next(self : Reader) -> Frame? raise C3dError {
 }
 
 ///|
+/// Read up to count frames from the cursor. The requested count must be positive.
 pub fn Reader::read_batch(
   self : Reader,
   count : Int32,
@@ -105,6 +114,7 @@ pub fn Reader::read_batch(
 }
 
 ///|
+/// Decode every frame from the beginning for editing, preserving the cursor.
 pub fn Reader::to_document(self : Reader) -> Document raise C3dError {
   let frames : Array[Frame] = []
   for i in 0..<self.layout.frame_count {
@@ -120,6 +130,7 @@ pub fn Reader::to_document(self : Reader) -> Document raise C3dError {
 }
 
 ///|
+/// Decode the entire C3D trial into memory. For indexed access use Reader::new.
 pub fn read(
   data : Bytes,
   limits~ : Limits = Limits::default(),
@@ -128,6 +139,9 @@ pub fn read(
 }
 
 ///|
+/// Build a trial with consecutive frame numbers starting at 1. Each frame
+/// needs one marker per point label and one sample array per analog channel.
+/// The defaults are 100 Hz, millimeters, Intel encoding and float32 storage.
 pub fn Document::new(
   point_labels : Array[String],
   analog_channels : Array[Channel],
@@ -407,6 +421,8 @@ fn header_without_events(header : Header) -> Bytes {
 }
 
 ///|
+/// Encode a complete, 512-byte-aligned C3D file. By default the source
+/// processor is retained. Set processor to transcode parameters and frames.
 pub fn write(
   document : Document,
   limits~ : Limits = Limits::default(),

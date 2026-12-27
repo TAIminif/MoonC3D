@@ -218,6 +218,8 @@ pub fn Analyzer::finish(self : Analyzer) -> TrialSummary {
 }
 
 ///|
+/// Scan all frames for marker gaps and channel statistics in calibrated units.
+/// The reader's sequential cursor is preserved.
 pub fn analyze(reader : Reader) -> TrialSummary raise C3dError {
   let analyzer = Analyzer::new(reader.layout())
   for i in 0..<reader.layout().frame_count {
@@ -249,6 +251,8 @@ pub fn distribution_json(value : Distribution) -> Json {
 }
 
 ///|
+/// Convert trial statistics to JSON, using null for undefined statistics
+/// when there are no valid samples.
 pub fn summary_json(summary : TrialSummary) -> Json {
   {
     "frames": summary.frames,
@@ -285,6 +289,7 @@ pub fn summary_json(summary : TrialSummary) -> Json {
 }
 
 ///|
+/// Describe encoding, channels, timing and events without decoding frame samples.
 pub fn inspect_json(reader : Reader) -> Json {
   let layout = reader.layout()
   {
@@ -342,6 +347,8 @@ fn check_labels(
 }
 
 ///|
+/// Check labels, standard point parameters and event timing. By default every
+/// frame is decoded as well. Pass scan_frames=false for metadata checks only.
 pub fn check(
   reader : Reader,
   scan_frames~ : Bool = true,
@@ -396,6 +403,7 @@ pub fn check(
 }
 
 ///|
+/// Return an ok flag and all diagnostics. Warnings alone keep ok true.
 pub fn report_json(report : Report) -> Json {
   {
     "ok": !report.has_errors(),

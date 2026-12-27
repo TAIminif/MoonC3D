@@ -1,4 +1,5 @@
 import {
+  "@MODULE@" @api,
   "@MODULE@/lib" @c3d,
 }
 

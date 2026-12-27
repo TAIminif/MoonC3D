@@ -423,7 +423,7 @@ def official_archive(name, cache, allow_download):
             raise OfficialArchiveUnavailable(f"Missing {archive}; rerun with --download-official")
         failures = []
         for url in (specification["url"], specification["url"].replace("://www.", "://", 1)):
-            request = urllib.request.Request(url, headers={"User-Agent": "MoonC3D/0.2.3 sample verifier"})
+            request = urllib.request.Request(url, headers={"User-Agent": "MoonBit C3D sample verifier"})
             try:
                 with urllib.request.urlopen(request, timeout=25) as response:
                     payload = response.read(8 * 1024 * 1024 + 1)

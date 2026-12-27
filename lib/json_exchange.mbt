@@ -179,6 +179,7 @@ pub fn frame_json(frame : Frame) -> Json {
 }
 
 ///|
+/// Export a MoonC3D/1 trial including decoded samples and raw parameter payloads.
 pub fn document_json(document : Document) -> Json {
   {
     "format": "MoonC3D/1",
@@ -523,6 +524,7 @@ pub fn parse_document_json(
 }
 
 ///|
+/// Parse and validate a MoonC3D/1 JSON string within the given resource limits.
 pub fn import_json(
   text : String,
   limits~ : Limits = Limits::default(),

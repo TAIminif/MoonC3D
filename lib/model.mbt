@@ -1,4 +1,6 @@
 ///|
+/// A format, bounds, support or resource error. Use kind() for a stable
+/// category and message() for details about the input.
 #derive(Debug)
 pub suberror C3dError {
   Invalid(String)
@@ -128,6 +130,8 @@ pub fn Marker::missing() -> Marker {
 }
 
 ///|
+/// One numbered motion frame. Index analog by channel first, then by
+/// subsample within the frame. Values are in calibrated physical units.
 #derive(Debug, Eq)
 pub(all) struct Frame {
   number : Int32
@@ -193,6 +197,8 @@ pub(all) struct Layout {
 }
 
 ///|
+/// A decoded trial including metadata, editable frames and events.
+/// Use write after editing to regenerate the C3D file.
 #derive(Debug, Eq)
 pub(all) struct Document {
   header : Header

@@ -9,8 +9,9 @@ import json
 root = Path(__file__).resolve().parents[1]
 totals = {"production": 0, "tests": 0, "examples": 0}
 files = []
-for directory in ("lib", "cmd", "examples"):
-    for path in sorted((root / directory).rglob("*.mbt")):
+for directory in (".", "lib", "cmd", "examples"):
+    sources = root.glob("*.mbt") if directory == "." else (root / directory).rglob("*.mbt")
+    for path in sorted(sources):
         if "generated" in path.name:
             continue
         category = "examples" if directory == "examples" else "tests" if path.name.endswith("_test.mbt") else "production"

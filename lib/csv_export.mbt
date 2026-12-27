@@ -164,6 +164,7 @@ pub fn analog_csv(
 }
 
 ///|
+/// Export one row per event, including time in seconds, label and context.
 pub fn events_csv(
   reader : Reader,
   maximum_bytes~ : Int32 = 128 * 1024 * 1024,

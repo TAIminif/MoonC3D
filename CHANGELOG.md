@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4
+
+- 根包 `guoqi/moonbit-c3d` 导出常用类型和函数，继续支持 `guoqi/moonbit-c3d/lib`。独立应用同时验证两个入口。
+- 增加跨编码比较示例、预期输出和退出码说明，补充完整 API 子页、读取游标和同步裁剪文档。
+- CI 和本地脚本运行新示例，打包检查覆盖两个入口、示例与文档。
+
 ## 0.2.3
 
 - Mooncakes 安装使用 `guoqi/moonbit-c3d`，库导入路径为 `guoqi/moonbit-c3d/lib`。

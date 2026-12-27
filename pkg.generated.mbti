@@ -1,0 +1,79 @@
+// Generated file, DON'T EDIT IT
+package "guoqi/moonbit-c3d"
+
+import {
+  "guoqi/moonbit-c3d/lib",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn analog_csv(@lib.Reader, maximum_bytes? : Int32) -> String raise @lib.C3dError
+
+pub fn analyze(@lib.Reader) -> @lib.TrialSummary raise @lib.C3dError
+
+pub fn check(@lib.Reader, scan_frames? : Bool) -> @lib.Report raise @lib.C3dError
+
+pub fn compare(@lib.Reader, @lib.Reader, point_tolerance? : Double, analog_tolerance? : Double, event_tolerance? : Double) -> @lib.Report raise @lib.C3dError
+
+pub fn document_json(@lib.Document) -> @json.Json
+
+pub fn events_csv(@lib.Reader, maximum_bytes? : Int32) -> String raise @lib.C3dError
+
+pub fn import_json(String, limits? : @lib.Limits) -> @lib.Document raise @lib.C3dError
+
+pub fn inspect_json(@lib.Reader) -> @json.Json
+
+pub fn points_csv(@lib.Reader, maximum_bytes? : Int32) -> String raise @lib.C3dError
+
+pub fn read(Bytes, limits? : @lib.Limits) -> @lib.Document raise @lib.C3dError
+
+pub fn read_parameter_file(Bytes, limits? : @lib.Limits) -> @lib.Parameters raise @lib.C3dError
+
+pub fn report_json(@lib.Report) -> @json.Json
+
+pub fn summary_json(@lib.TrialSummary) -> @json.Json
+
+pub fn write(@lib.Document, limits? : @lib.Limits, processor? : @lib.Processor) -> Bytes raise @lib.C3dError
+
+pub fn write_parameter_file(@lib.Parameters, processor? : @lib.Processor, limits? : @lib.Limits) -> Bytes raise @lib.C3dError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @lib {type C3dError}
+
+pub using @lib {type Channel}
+
+pub using @lib {type Diagnostic}
+
+pub using @lib {type Document}
+
+pub using @lib {type Event}
+
+pub using @lib {type Frame}
+
+pub using @lib {type Header}
+
+pub using @lib {type Layout}
+
+pub using @lib {type Limits}
+
+pub using @lib {type Marker}
+
+pub using @lib {type Parameter}
+
+pub using @lib {type Parameters}
+
+pub using @lib {type Processor}
+
+pub using @lib {type Reader}
+
+pub using @lib {type Report}
+
+pub using @lib {type Severity}
+
+pub using @lib {type TrialSummary}
+
+// Traits

@@ -1,0 +1,5 @@
+import {
+  "guoqi/moonbit-c3d" @c3d,
+}
+
+pkgtype(kind: "executable")

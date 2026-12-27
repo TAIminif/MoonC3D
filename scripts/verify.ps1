@@ -32,6 +32,8 @@ try {
     }
     moon run examples/memory
     if ($LASTEXITCODE -ne 0) { throw 'Example failed' }
+    moon run examples/compare
+    if ($LASTEXITCODE -ne 0) { throw 'Comparison example failed' }
     moon build --target js --release
     if ($LASTEXITCODE -ne 0) { throw 'JavaScript CLI build failed' }
     & $Python -X utf8 scripts/interop.py

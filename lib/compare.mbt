@@ -53,7 +53,10 @@ fn marker_matches(left : Marker, right : Marker, tolerance : Double) -> Bool {
 
 ///|
 /// Compare decoded motions in file order, returning the first difference.
-/// Tolerances are absolute and use the files' point and calibrated analog units.
+/// Point and analog tolerances use the files' point and calibrated analog units.
+/// Event tolerance is measured in seconds. Each defaults to an absolute 1e-6.
+/// Layout, labels and event metadata must match exactly. Raw parameter blocks
+/// and storage encodings are outside the comparison.
 /// The readers' positions are preserved and only one frame per file is decoded at a time.
 pub fn compare(
   left : Reader,

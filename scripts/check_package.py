@@ -15,7 +15,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
-    "moon.mod", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "requirements-test.txt",
+    "moon.mod", "moon.pkg", "exports.mbt", "README.md", "lib/README.md",
+    "examples/compare/main.mbt", "examples/compare/moon.pkg",
+    "examples/memory/main.mbt", "examples/memory/moon.pkg",
+    "LICENSE", "THIRD_PARTY_NOTICES.md", "requirements-test.txt",
     "bin/moonc3d.mjs", "cmd/main/main.mbt", "cmd/main/moon.pkg", "lib/moon.pkg",
     "lib/file_codec.mbt", "lib/frame_codec.mbt", "lib/parameter_codec.mbt", "lib/compare.mbt",
     "docs/FINAL_REVIEW.md", "scripts/review_regressions.py",

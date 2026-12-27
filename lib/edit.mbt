@@ -61,6 +61,9 @@ pub fn rebuild(
 }
 
 ///|
+/// Keep the nonempty zero-based interval [start, end) and its analog samples
+/// and events. By default the first frame becomes 1 and event times shift
+/// to the new origin. Pass rebase=false to preserve the original timeline.
 pub fn Document::crop(
   self : Document,
   start : Int32,
@@ -110,6 +113,8 @@ pub fn Document::crop(
 }
 
 ///|
+/// Select frames whose start times in seconds are in [start, end).
+/// Event selection uses the resulting frame boundaries, as in crop.
 pub fn Document::crop_time(
   self : Document,
   start : Double,
