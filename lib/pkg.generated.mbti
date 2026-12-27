@@ -28,6 +28,8 @@ pub fn checked_add(Int32, Int32, String) -> Int32 raise C3dError
 
 pub fn checked_mul(Int32, Int32, String) -> Int32 raise C3dError
 
+pub fn compare(Reader, Reader, point_tolerance? : Double, analog_tolerance? : Double, event_tolerance? : Double) -> Report raise C3dError
+
 pub fn core_parameters(Parameters, Header, Array[String], Array[String], String, Array[Channel], Double, Bool, Int32, Int32) -> Parameters raise C3dError
 
 pub fn csv_field(String) -> String

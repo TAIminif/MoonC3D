@@ -41,7 +41,7 @@ jobs:
         run: |
           python -m pip install -r requirements-test.txt
           python scripts/interop.py
-          python scripts/compatibility_cases.py --download-official
+          python scripts/compatibility_cases.py --download-official --allow-unavailable-official
           python scripts/count_code.py > artifacts/code-count.json
       - name: Reproduce precision regressions and public API consumption
         run: |

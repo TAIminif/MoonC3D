@@ -108,6 +108,13 @@ node bin/moonc3d.mjs convert-encoding artifacts/vax.c3d artifacts/mips.c3d mips
 
 JSON 包含语义数据和原始参数载荷，可编辑后重新生成 C3D。正比例使用 int16 坐标，负比例使用 float32。整数转换会量化；超出坐标、残差或模拟量可表示范围时返回错误。
 
+```sh
+node bin/moonc3d.mjs convert-encoding artifacts/trial.c3d artifacts/trial-dec.c3d dec
+node bin/moonc3d.mjs compare artifacts/trial.c3d artifacts/trial-dec.c3d
+```
+
+`compare` 逐帧核对两个文件的解码结果，默认绝对容差为 `1e-6`。上例应返回 `ok: true`。需要容纳量化时，可在两条路径后附加点和模拟信号的绝对容差，分别以文件的点单位和校准后模拟通道单位计。帧范围、采样率、标签、单位和事件也参与检查。发现差异时返回退出码 1 和首处差异的索引。缺失点只比较有效状态，其他点还比较坐标、残差和相机掩码。此命令比较解码后的试验语义，原始参数载荷和厂商扩展不参与比较。
+
 `node bin/moonc3d.mjs help` 列出全部命令。输出为 JSON，成功退出码0，格式/参数错误为1，文件或构建错误为2。批处理可在执行 `moon build --target js --release` 后设置 `MOONC3D_NO_BUILD=1` 复用 JS 产物。
 
 ## 库示例
@@ -124,6 +131,8 @@ let reader = @c3d.Reader::new(@c3d.write(document))
 let second = reader.frame(1)
 let report = @c3d.check(reader)
 let statistics = @c3d.analyze(reader)
+let target = @c3d.Reader::new(@c3d.write(document, processor=@c3d.Dec))
+let diff = @c3d.compare(reader, target)
 ```
 
 失败操作抛出 `@c3d.C3dError`，用 `.kind()` / `.message()` 获取诊断。`Frame.analog` 外层是通道，内层是该帧子采样；库中的模拟量均为校准后的物理值。用户文本用 UTF-8，参数标识符用 ASCII 字母、数字或下划线。

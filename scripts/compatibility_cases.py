@@ -27,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 import traceback
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -410,18 +411,35 @@ def synthetic_case(folder, processor, floating, unsigned):
             "file_sha256": sha256(path.read_bytes()), "result": "passed"}
 
 
+class OfficialArchiveUnavailable(RuntimeError):
+    """The server did not return a verified official archive."""
+
+
 def official_archive(name, cache, allow_download):
     specification = OFFICIAL[name]
     archive = cache / f"{name}.zip"
     if not archive.exists():
         if not allow_download:
-            raise FileNotFoundError(f"Missing {archive}; rerun with --download-official")
-        with urllib.request.urlopen(specification["url"], timeout=60) as response:
-            payload = response.read(8 * 1024 * 1024 + 1)
-        assert len(payload) <= 8 * 1024 * 1024, "unexpected official archive size"
-        assert sha256(payload) == specification["sha256"], f"{name} archive hash changed"
-        cache.mkdir(parents=True, exist_ok=True)
-        archive.write_bytes(payload)
+            raise OfficialArchiveUnavailable(f"Missing {archive}; rerun with --download-official")
+        failures = []
+        for url in (specification["url"], specification["url"].replace("://www.", "://", 1)):
+            request = urllib.request.Request(url, headers={"User-Agent": "MoonC3D/0.2.3 sample verifier"})
+            try:
+                with urllib.request.urlopen(request, timeout=25) as response:
+                    payload = response.read(8 * 1024 * 1024 + 1)
+                    content_type = response.headers.get("Content-Type", "unknown")
+            except (OSError, urllib.error.URLError) as error:
+                failures.append(f"{url}: {error}")
+                continue
+            digest = sha256(payload)
+            if len(payload) > 8 * 1024 * 1024 or digest != specification["sha256"]:
+                failures.append(f"{url}: {content_type}, {len(payload)} bytes, SHA-256 {digest}")
+                continue
+            cache.mkdir(parents=True, exist_ok=True)
+            archive.write_bytes(payload)
+            break
+        else:
+            raise OfficialArchiveUnavailable(f"{name} download did not match the pinned archive: " + "; ".join(failures))
     assert sha256(archive.read_bytes()) == specification["sha256"], f"{name} cached archive hash mismatch"
     return archive
 
@@ -535,6 +553,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download-official", action="store_true", help="download missing SHA-256 pinned official archives")
     parser.add_argument("--skip-official", action="store_true", help="run only generated cases; report explicitly records the reduced scope")
+    parser.add_argument("--allow-unavailable-official", action="store_true",
+                        help="record unavailable downloads as skipped; archive and codec failures still fail")
     parser.add_argument("--output", type=Path, help="new output directory (default: unique artifacts/compatibility-* directory)")
     args = parser.parse_args()
     artifacts = ROOT / "artifacts"
@@ -546,7 +566,7 @@ def main():
         folder = Path(tempfile.mkdtemp(prefix="compatibility-", dir=artifacts))
     report = {"schema": "MoonC3D-compatibility/1", "started_utc": datetime.now(timezone.utc).isoformat(),
               "artifacts": str(folder), "oracles": ["independent Python wire decoder", "synthetic physical-value equations"],
-              "official_sources": OFFICIAL, "cases": [], "failures": [], "result": "running"}
+              "official_sources": OFFICIAL, "cases": [], "failures": [], "unavailable_official": [], "result": "running"}
     if not args.skip_official:
         report["oracles"].append("py-c3d 0.6.0 (official files only; not used for segmented arrays)")
 
@@ -555,6 +575,13 @@ def main():
             result = operation()
             report["cases"].extend(result if isinstance(result, list) else [result])
             print(f"PASS {name}", flush=True)
+        except OfficialArchiveUnavailable as error:
+            if args.allow_unavailable_official:
+                report["unavailable_official"].append({"name": name, "error": str(error)})
+                print(f"::warning::SKIP {name}: {error}", flush=True)
+            else:
+                report["failures"].append({"name": name, "error": str(error)})
+                print(f"FAIL {name}: {error}", flush=True)
         except Exception as error:
             report["failures"].append({"name": name, "error": str(error), "traceback": traceback.format_exc()})
             print(f"FAIL {name}: {error}", flush=True)
@@ -569,7 +596,12 @@ def main():
         cache = ROOT / ".tools" / "compatibility"
         for name in OFFICIAL:
             execute(name, lambda n=name: official_cases(n, official_archive(n, cache, args.download_official), folder))
-        report["official_status"] = "failed" if any(failure["name"] in OFFICIAL for failure in report["failures"]) else "passed"
+        if any(failure["name"] in OFFICIAL for failure in report["failures"]):
+            report["official_status"] = "failed"
+        elif report["unavailable_official"]:
+            report["official_status"] = "incomplete: upstream archives unavailable"
+        else:
+            report["official_status"] = "passed"
     report["result"] = "failed" if report["failures"] else "passed"
     report["official_original_cases"] = sum(case.get("validation_status") == "original" for case in report["cases"])
     report["official_repaired_cases"] = sum(bool(case.get("repair")) for case in report["cases"])
@@ -578,6 +610,8 @@ def main():
         "Sample02 DEC integer contains 8 header events, while its other five variants contain 9; each file is compared with its own independent oracle.",
     ]
     report["scope"] = "generated cases only" if args.skip_official else "generated and official cases"
+    if report["unavailable_official"]:
+        report["scope"] = "generated cases and available verified official archives"
     report["finished_utc"] = datetime.now(timezone.utc).isoformat()
     (folder / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"result": report["result"], "scope": report["scope"], "passed_cases": len(report["cases"]),

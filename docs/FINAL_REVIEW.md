@@ -10,18 +10,20 @@
 | 4. 可复现 README | [README](../README.md)涵盖用途、安装、使用命令及其预期结果。 |
 | 5. CI 覆盖检查、构建和测试 | [工作流](../.github/workflows/ci.yml)及[运行记录](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml)。 |
 | 6. 至少一个可运行示例 | `moon run examples/memory`，以及本页的文件处理流程。 |
-| 7. 核心路径测试 | 每个后端 83 项核心测试，另有 py-c3d 双向对照、官方样本及精度回归。 |
+| 7. 核心路径测试 | 每个后端 87 项核心测试，另有 py-c3d 双向对照、官方样本及精度回归。 |
 | 8. Mooncakes 发布 | 源码包可通过 `moon package` 检查，发布状态以注册表记录为准。 |
 | 9. OSI 认可的开源许可证及来源说明 | [MIT LICENSE](../LICENSE)及[第三方声明](../THIRD_PARTY_NOTICES.md)。 |
 
 ## 验证范围与计数
 
-[0.2.2 工程验证摘要](VERIFICATION-0.2.2.json)记录历史元数据修复的回归与完整验证；[VERIFICATION-20261020.json](VERIFICATION-20261020.json)保留0.2.1干净源码副本的验证，[VERIFICATION-20261016.json](VERIFICATION-20261016.json)保留更早快照。重新运行生成新报告，不覆盖历史记录，不将不同类型计数相加充当测试总数。
+[0.2.3 本地验证摘要](VERIFICATION-0.2.3.json)记录 rc3 上的完整样本回归。
+
+[0.2.2 工程验证摘要](VERIFICATION-0.2.2.json)记录历史元数据修复的回归与完整验证；[VERIFICATION-20261020.json](VERIFICATION-20261020.json)保留0.2.1干净源码副本的验证，[VERIFICATION-20261016.json](VERIFICATION-20261016.json)保留更早快照。重新运行生成新报告，计数分别列出。十二月新增的 `compare` 命令可复核转换前后的试验，同步检查点、模拟信号和事件并定位首处差异。
 
 | 独立计数 | 范围及判据 |
 | --- | --- |
-| 83 项核心测试 | 每个后端执行同一套测试，不能把四后端结果写成332个不同测试；覆盖编码、校准、事件、编辑、限额和错误路径，新增模拟辅助参数分段说明与锁标记保留回归 |
-| 5233 行生产 MoonBit | `scripts/count_code.py` 的非空、非纯注释物理行；生成接口及依赖排除，测试、示例单列；用于说明规模，不代表赛事认可的有效贡献量 |
+| 87 项核心测试 | 每个后端执行同一套测试，不能把四后端结果写成332个不同测试；覆盖编码、校准、事件、编辑、限额和错误路径，覆盖模拟辅助参数分段说明与锁标记保留，以及跨编码试验比较 |
+| 生产 MoonBit 代码行数 | `scripts/count_code.py` 的非空、非纯注释物理行；生成接口及依赖排除，测试、示例单列；用于说明规模，不代表赛事认可的有效贡献量 |
 | 21 个兼容案例 | 9 个511点/511模拟通道、每通道每帧3子采样的合成案例，10个未经修改的有效官方原件，2个明确修正的副本 |
 | 54 个转码输出 | 21案例套件中另外独立解码的目标编码文件：18个合成输出、36个官方样本输出 |
 | 48 个新增回归配置 | `scripts/review_regressions.py`：36个小数率配置及12个半开时间裁剪配置；与21案例、54输出分别统计，实际通过数见本次 `report.json` |
@@ -33,7 +35,7 @@
 
 ## 从干净克隆复现
 
-需要 MoonBit 工具链、Node.js 22+、Python 3.11+；native 测试另外需要本机 C 编译器。需要 `moonc 1.0.0-rc3` 或更新版本，CI 会记录实际安装的官方工具链版本。Python 对照依赖固定在 [requirements-test.txt](../requirements-test.txt)，核心库自身不依赖 Python 或外部 C3D 实现。完整官方样本验证需要网络下载；已缓存且哈希匹配时复用缓存。
+需要 MoonBit 工具链、Node.js 22+、Python 3.11+；native 测试另外需要本机 C 编译器。需要 `moonc 1.0.0-rc3` 或更新版本，CI 会记录实际安装的官方工具链版本。Python 对照依赖固定在 [requirements-test.txt](../requirements-test.txt)，核心库自身不依赖 Python 或外部 C3D 实现。完整官方样本验证需要网络下载，或复用哈希匹配的本地缓存。CI 若无法从上游下载哈希匹配的文件，会在报告标出跳过的官方案例。合成测试和已取得样本的编解码回归仍必须通过。
 
 ### Windows PowerShell
 

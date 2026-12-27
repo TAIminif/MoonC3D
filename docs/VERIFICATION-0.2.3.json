@@ -1,0 +1,23 @@
+{
+  "version": "0.2.3",
+  "scope": "Local verification with moonc v1.0.0-rc3+59b6157b9. See the matching GitHub Actions run for CI.",
+  "verification_command": "pwsh -File scripts/verify.ps1 -Python <Python3.11 executable>",
+  "local_backends": [
+    "wasm-gc",
+    "wasm",
+    "js"
+  ],
+  "tests_per_backend": 87,
+  "interoperability": "py-c3d 0.6.0 passed",
+  "official_status": "passed",
+  "compatibility_cases": 21,
+  "official_original_cases": 10,
+  "official_repaired_cases": 2,
+  "independently_decoded_transcode_outputs": 54,
+  "precision_regressions": 48,
+  "source_consumer": "Public API verified from separate source workspace",
+  "sample_archive_sha256": {
+    "Sample01": "15f7277768d52a0a834c7fb96e07bdc916bfc076b6faf76e8b2654a04893308d",
+    "Sample02": "bf83f6197745ea1ced2a55cae9115b08816055d63c6d4463b53085a636f42a9b"
+  }
+}

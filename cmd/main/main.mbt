@@ -22,11 +22,13 @@ extern "js" fn fail(text : String, code : Int32) -> Unit = "(text, code) => glob
 
 ///|
 let help : String =
-  #|MoonC3D 0.2.2 — C3D motion-capture tools
+  #|MoonC3D — C3D motion-capture tools
   #|Usage: node bin/moonc3d.mjs COMMAND ...
   #|  inspect INPUT                     metadata as JSON
   #|  check INPUT                       validate metadata and every frame
   #|  stats INPUT                       streaming marker/analog statistics
+  #|  compare LEFT RIGHT [POINT_TOL ANALOG_TOL]
+  #|                                     compare decoded trials, return first difference
   #|  dump INPUT OUTPUT.json            semantic JSON with raw parameters
   #|  pack INPUT.json OUTPUT.c3d         construct C3D from MoonC3D/1 JSON
   #|  crop INPUT OUTPUT START END       zero-based half-open frame range
@@ -173,6 +175,25 @@ fn run(args : Array[String]) -> Unit raise @c3d.C3dError {
       output_json(
         @c3d.summary_json(@c3d.analyze(@c3d.Reader::new(read_bytes(args[1])))),
       )
+    }
+    "compare" => {
+      let (point_tolerance, analog_tolerance) = if args.length() == 5 {
+        (number(args[3]), number(args[4]))
+      } else {
+        arity(args, 3)
+        (0.000001, 0.000001)
+      }
+      let report = @c3d.compare(
+        @c3d.Reader::new(read_bytes(args[1])),
+        @c3d.Reader::new(read_bytes(args[2])),
+        point_tolerance~,
+        analog_tolerance~,
+      )
+      if report.has_errors() {
+        fail(@c3d.report_json(report).stringify(), 1)
+      } else {
+        output_json(@c3d.report_json(report))
+      }
     }
     "dump" => {
       arity(args, 3)

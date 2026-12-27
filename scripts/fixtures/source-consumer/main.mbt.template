@@ -17,8 +17,13 @@ fn main {
       point_rate=59.94,
       analog_subsamples=3,
     )
+    let reference = @c3d.Reader::new(@c3d.write(document))
     for processor in [@c3d.Intel, @c3d.Dec, @c3d.Mips] {
-      let restored = @c3d.read(@c3d.write(document, processor~))
+      let reader = @c3d.Reader::new(@c3d.write(document, processor~))
+      if @c3d.compare(reference, reader).has_errors() {
+        abort("public API trial comparison failed")
+      }
+      let restored = reader.to_document()
       if restored.layout.analog_subsamples != 3 ||
         restored.frames[29].analog != [[87.0, 88.0, 89.0]] {
         abort("public API analog roundtrip failed")

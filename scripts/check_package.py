@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
     "moon.mod", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "requirements-test.txt",
     "bin/moonc3d.mjs", "cmd/main/main.mbt", "cmd/main/moon.pkg", "lib/moon.pkg",
-    "lib/file_codec.mbt", "lib/frame_codec.mbt", "lib/parameter_codec.mbt",
+    "lib/file_codec.mbt", "lib/frame_codec.mbt", "lib/parameter_codec.mbt", "lib/compare.mbt",
     "docs/FINAL_REVIEW.md", "scripts/review_regressions.py",
     "scripts/verify_consumer.py", "scripts/compatibility_cases.py", "scripts/check_package.py",
     "scripts/check_moonc.py",

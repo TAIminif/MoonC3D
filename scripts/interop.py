@@ -127,8 +127,11 @@ def run():
         repacked = folder / f"repacked-{tag}.c3d"
         cli("pack", interchange, repacked)
         compare_files(oracle(repacked), expected)
+        assert cli("compare", source, repacked)["ok"]
         cropped = folder / f"crop-{tag}.c3d"
         cli("crop", source, cropped, 3, 9)
+        trial_difference = cli("compare", source, cropped, expected=1)
+        assert trial_difference["diagnostics"][0]["code"] == "TIMELINE_DIFFERENCE"
         cropped_expected = oracle(cropped)
         assert cropped_expected["first"] == 1
         compare_files(cropped_expected, expected, start=3, end=9)
