@@ -4,7 +4,7 @@
 
 MoonC3D 是用 MoonBit 编写的 C3D 动作捕捉文件工具库。它将三维标记点、不同采样率的模拟信号和事件放在同一时间轴上，支持文件交换、质量检查和同步编辑。
 
-模块名：`TAIminif/TAlminif`；库包：`TAIminif/TAlminif/lib`；许可证：[MIT](LICENSE)。仓库名中第三个字符是小写 `l`。
+Mooncakes 模块为 `guoqi/TAlminif`，库的导入路径为 `guoqi/TAlminif/lib`。仓库名和模块名的末段均为 `TAlminif`，第三个字符是小写 `l`。 [Mooncakes 包页面](https://mooncakes.io/docs/guoqi/TAlminif@0.2.3) · [MIT 许可证](LICENSE)
 
 作者：郭康泰；GitHub：[TAIminif](https://github.com/TAIminif)。
 
@@ -41,11 +41,17 @@ moon test
 moon run examples/memory
 ```
 
-本项目通过 GitHub 源码交付。跨项目使用时，将本仓库与应用模块加入同一 `moon.work`，在应用的 `moon.mod` 中声明依赖：
+在现有 MoonBit 应用目录中，从 Mooncakes 安装指定版本：
+
+```sh
+moon add guoqi/TAlminif@0.2.3
+```
+
+也可将本仓库与应用模块加入同一 `moon.work`，在应用的 `moon.mod` 中声明同一依赖：
 
 ```text
 import {
-  "TAIminif/TAlminif@0.2.3",
+  "guoqi/TAlminif@0.2.3",
 }
 ```
 
@@ -59,13 +65,13 @@ members = ["TAlminif", "my-app"]
 
 ```text
 import {
-  "TAIminif/TAlminif/lib" @c3d,
+  "guoqi/TAlminif/lib" @c3d,
 }
 ```
 
 然后从应用模块目录运行构建或测试。工作区依赖使用本地源码，配置说明见[官方模块依赖文档](https://docs.moonbitlang.com/zh-cn/latest/toolchain/moon/module.html)。
 
-可运行 `python scripts/verify_consumer.py` 自动创建独立模块，从公开 API 验证三编码、小数采样率和时间裁剪。模板随仓库保存于 [scripts/fixtures/source-consumer](scripts/fixtures/source-consumer)，生成的工作区及 `result.json` 保留在 `artifacts/source-consumer-*/`。
+运行 `python scripts/verify_consumer.py` 可在独立模块中验证本地源码的三编码、小数采样率、时间裁剪及试验比较。加上 `--registry` 可验证从 Mooncakes 下载的版本。模板随仓库保存，生成的验证目录和 `result.json` 位于 `artifacts/`。 [独立模块模板](scripts/fixtures/source-consumer)
 
 ## 三个可复现使用流程
 

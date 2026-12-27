@@ -1,5 +1,5 @@
 import {
-  "TAIminif/TAlminif/lib" @c3d,
+  "guoqi/TAlminif/lib" @c3d,
 }
 
 pkgtype(kind: "executable")

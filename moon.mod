@@ -1,4 +1,4 @@
-name = "TAIminif/TAlminif"
+name = "guoqi/TAlminif"
 
 version = "0.2.3"
 

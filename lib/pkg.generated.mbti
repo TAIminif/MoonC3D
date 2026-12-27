@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "TAIminif/TAlminif/lib"
+package "guoqi/TAlminif/lib"
 
 import {
   "moonbitlang/core/buffer",
