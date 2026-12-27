@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- 统一文档与 MIT 许可证中的项目署名为 GitHub ID `TAIminif`。
+
 ## 0.2.4
 
 - 根包 `guoqi/moonbit-c3d` 导出常用类型和函数，继续支持 `guoqi/moonbit-c3d/lib`。独立应用同时验证两个入口。

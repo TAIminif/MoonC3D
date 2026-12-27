@@ -32,4 +32,4 @@ fn first_marker_gap(data : Bytes) -> Int32? raise @c3d.C3dError {
 
 输入错误会抛出 `@c3d.C3dError`。调用 `kind()` 可取得错误类别，`message()` 给出具体原因。资源限制见 `Limits::default()`。
 
-[安装与命令行示例](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.4) · [完整内存示例](https://github.com/TAIminif/TAlminif/blob/v0.2.4/examples/memory/main.mbt)
+[安装与命令行示例](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.5) · [完整内存示例](https://github.com/TAIminif/TAlminif/blob/v0.2.5/examples/memory/main.mbt)
