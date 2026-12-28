@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6
+
+- 更新 GitHub 仓库地址、克隆命令和文档链接，统一指向 `TAIminif/MoonC3D`。
+
 ## 0.2.5
 
 - 统一文档与 MIT 许可证中的项目署名为 GitHub ID `TAIminif`。

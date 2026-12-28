@@ -1,17 +1,17 @@
 # MoonBit C3D 十二月验收复现指南
 
-本页对应 0.2.5。根据十二月验收通知，已通过本期报名审核的选手维护公开仓库即可。验收依据为 12 月 31 日 23:59 的 GitHub 仓库快照。
+本页对应 0.2.6。根据十二月验收通知，已通过本期报名审核的选手维护公开仓库即可。验收依据为 12 月 31 日 23:59 的 GitHub 仓库快照。
 
 | 要求 | MoonC3D 的证据与复现方式 |
 | --- | --- |
 | 1. 主要使用 MoonBit，编译器至少为 1.0.0-rc3 | 核心编解码、校准、编辑和诊断在 `lib/`，CI 使用 `scripts/check_moonc.py` 验证并记录版本。 |
-| 2. 公开仓库和清晰提交历史 | [GitHub](https://github.com/TAIminif/TAlminif) 与 [CHANGELOG](../CHANGELOG.md)。 |
+| 2. 公开仓库和清晰提交历史 | [GitHub](https://github.com/TAIminif/MoonC3D) 与 [CHANGELOG](../CHANGELOG.md)。 |
 | 3. 源码结构和核心功能 | [设计说明](DESIGN.md)与[兼容清单](COMPATIBILITY.md)。 |
 | 4. 可复现 README | [README](../README.md)涵盖用途、安装、使用命令及其预期结果。 |
-| 5. CI 覆盖检查、构建和测试 | [工作流](../.github/workflows/ci.yml)及[运行记录](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml)。 |
+| 5. CI 覆盖检查、构建和测试 | [工作流](../.github/workflows/ci.yml)及[运行记录](https://github.com/TAIminif/MoonC3D/actions/workflows/ci.yml)。 |
 | 6. 至少一个可运行示例 | `moon run examples/memory`，以及本页的文件处理流程。 |
 | 7. 核心路径测试 | 每个后端 87 项核心测试，另有 py-c3d 双向对照、官方样本及精度回归。 |
-| 8. Mooncakes 发布 | `moon add guoqi/moonbit-c3d@0.2.5`，并运行 `python scripts/verify_consumer.py --registry` 从注册表安装后复现公开 API。 [Mooncakes 包页面](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.5) |
+| 8. Mooncakes 发布 | `moon add guoqi/moonbit-c3d@0.2.6`，并运行 `python scripts/verify_consumer.py --registry` 从注册表安装后复现公开 API。 [Mooncakes 包页面](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.6) |
 | 9. OSI 认可的开源许可证及来源说明 | [MIT LICENSE](../LICENSE)及[第三方声明](../THIRD_PARTY_NOTICES.md)。 |
 
 ## 验证范围与计数
@@ -40,8 +40,8 @@
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/TAIminif/TAlminif.git
-Set-Location TAlminif
+git clone https://github.com/TAIminif/MoonC3D.git
+Set-Location MoonC3D
 py -3.11 -m venv .tools/review-venv
 $reviewPython = (Resolve-Path .tools/review-venv/Scripts/python.exe).Path
 & $reviewPython -m pip install -r requirements-test.txt

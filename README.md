@@ -1,6 +1,6 @@
 # MoonBit C3D
 
-[![CI](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml/badge.svg)](https://github.com/TAIminif/TAlminif/actions/workflows/ci.yml)
+[![CI](https://github.com/TAIminif/MoonC3D/actions/workflows/ci.yml/badge.svg)](https://github.com/TAIminif/MoonC3D/actions/workflows/ci.yml)
 
 MoonBit C3D（MoonC3D）是用 MoonBit 编写的 C3D 动作捕捉文件工具库。它将三维标记点、不同采样率的模拟信号和事件放在同一时间轴上，支持文件交换、质量检查和同步编辑。
 
@@ -11,8 +11,8 @@ MoonBit C3D（MoonC3D）是用 MoonBit 编写的 C3D 动作捕捉文件工具库
 在新克隆的仓库运行以下命令。CLI 只创建新文件，再次运行时请换用新的输出目录。
 
 ```sh
-git clone --branch v0.2.5 https://github.com/TAIminif/TAlminif.git
-cd TAlminif
+git clone --branch v0.2.6 https://github.com/TAIminif/MoonC3D.git
+cd MoonC3D
 moon build --target js --release
 node -e "require('node:fs').mkdirSync('artifacts', {recursive: true})"
 node bin/moonc3d.mjs demo artifacts/trial.c3d
@@ -83,7 +83,7 @@ JSON 包含语义数据和原始参数载荷，可编辑后重新生成 C3D。�
 在应用模块中安装指定版本。
 
 ```sh
-moon add guoqi/moonbit-c3d@0.2.5
+moon add guoqi/moonbit-c3d@0.2.6
 ```
 
 在可执行包的 `moon.pkg` 中配置根包导入。已有导入时将该项并入原来的 `import` 块。
@@ -123,7 +123,7 @@ moon run examples/compare
 moon run examples/memory
 ```
 
-第一个示例使用根包进行跨编码比较。第二个示例使用原有的 `"guoqi/moonbit-c3d/lib" @c3d` 导入，输出试验信息和统计摘要，其中 `Heel` 有 2 个有效样本。两个入口共用相同的数据类型。底层参数、字节和帧编解码接口见[完整 API 文档](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.5/lib)。
+第一个示例使用根包进行跨编码比较。第二个示例使用原有的 `"guoqi/moonbit-c3d/lib" @c3d` 导入，输出试验信息和统计摘要，其中 `Heel` 有 2 个有效样本。两个入口共用相同的数据类型。底层参数、字节和帧编解码接口见[完整 API 文档](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.6/lib)。
 
 - `@c3d.Reader::new(bytes)` 解析头部和参数，`reader.frame(1)` 读取第二帧，`reader.read_batch(32)` 从游标开始最多读取 32 帧。
 - `@c3d.read(bytes)` 解码全部帧用于编辑。`document.crop(5, 15)` 同步裁剪点、模拟信号及事件，`@c3d.write(clip, processor=@c3d.Processor::Mips)` 编码片段。省略处理器参数时保留来源编码。
@@ -132,7 +132,7 @@ moon run examples/memory
 
 ## 支持范围
 
-| 功能 | 0.2.5 范围 |
+| 功能 | 0.2.6 范围 |
 | --- | --- |
 | 二进制文件 | Intel/IEEE、DEC/VAX、SGI/MIPS 三种编码，512 字节块，int16 或 float32 点存储 |
 | 标记点 | XYZ、残差、7 位相机掩码、缺失点；支持 LABELS/LABELS2/LABELS3 等连续分段 |
@@ -176,10 +176,10 @@ python scripts/check_package.py
 
 `review_regressions.py` 额外逐样本验证48个小数率及时间边界案例，使用独立字节解码器，输出 `artifacts/review-regressions-*/report.json`；这48例单列，不计入原有21个兼容案例或54个转换输出。CI同时执行这些脚本、独立模块消费验证和本地打包检查，归档报告、文件清单及源码包。`moon package` 只生成本地包，不执行注册表发布；`--list` 仅列文件，随后实际打包并运行 `check_package.py`，核对必需源码、许可证、CRC及排除本机目录。
 
-实现依据 [C3D 官方指南](https://www.c3d.org/docs/C3D_User_Guide.pdf)，独立编写 MoonBit 实现；[py-c3d](https://github.com/EmbodiedCognition/py-c3d) 仅为外部对照工具，未复制其源码。来源许可见 [THIRD_PARTY_NOTICES.md](https://github.com/TAIminif/TAlminif/blob/v0.2.5/THIRD_PARTY_NOTICES.md)，生态查重范围见 [UNIQUENESS.md](https://github.com/TAIminif/TAlminif/blob/v0.2.5/docs/UNIQUENESS.md)。
+实现依据 [C3D 官方指南](https://www.c3d.org/docs/C3D_User_Guide.pdf)，独立编写 MoonBit 实现；[py-c3d](https://github.com/EmbodiedCognition/py-c3d) 仅为外部对照工具，未复制其源码。来源许可见 [THIRD_PARTY_NOTICES.md](https://github.com/TAIminif/MoonC3D/blob/v0.2.6/THIRD_PARTY_NOTICES.md)，生态查重范围见 [UNIQUENESS.md](https://github.com/TAIminif/MoonC3D/blob/v0.2.6/docs/UNIQUENESS.md)。
 
 `verify_consumer.py` 默认通过 `moon.work` 验证本地源码，加上 `--registry` 则从 Mooncakes 下载指定版本。Windows 可运行 `pwsh -File scripts/verify.ps1` 执行本地验证，使用 `-Python` 指定 Python 路径。CI 还在 Linux 上执行 native 测试。
 
-MoonBit C3D 由 [TAIminif](https://github.com/TAIminif) 开发，使用 [MIT 许可证](https://github.com/TAIminif/TAlminif/blob/v0.2.5/LICENSE)。当前版本为 [guoqi/moonbit-c3d@0.2.5](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.5)。
+MoonBit C3D 由 [TAIminif](https://github.com/TAIminif) 开发，使用 [MIT 许可证](https://github.com/TAIminif/MoonC3D/blob/v0.2.6/LICENSE)。当前版本为 [guoqi/moonbit-c3d@0.2.6](https://mooncakes.io/docs/guoqi/moonbit-c3d@0.2.6)。
 
-[兼容案例](https://github.com/TAIminif/TAlminif/blob/v0.2.5/docs/COMPATIBILITY.md) · [设计说明](https://github.com/TAIminif/TAlminif/blob/v0.2.5/docs/DESIGN.md) · [验收复现指南](https://github.com/TAIminif/TAlminif/blob/v0.2.5/docs/FINAL_REVIEW.md) · [更新记录](https://github.com/TAIminif/TAlminif/blob/v0.2.5/CHANGELOG.md)
+[兼容案例](https://github.com/TAIminif/MoonC3D/blob/v0.2.6/docs/COMPATIBILITY.md) · [设计说明](https://github.com/TAIminif/MoonC3D/blob/v0.2.6/docs/DESIGN.md) · [验收复现指南](https://github.com/TAIminif/MoonC3D/blob/v0.2.6/docs/FINAL_REVIEW.md) · [更新记录](https://github.com/TAIminif/MoonC3D/blob/v0.2.6/CHANGELOG.md)
